@@ -1,0 +1,65 @@
+<div class="row mt-4">
+    <div class="col-lg-12 col-md-6 col-sm-4">
+        <form method="POST" action="/biodata/create">
+            <div class="mb-3">
+                <label for="name" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="name" name="name" placeholder="Please Fill Your Name">
+            </div>
+            <div class="mb-3">
+                <label for="hobby" class="form-label">Hobby</label>
+                <input type="text" class="form-control" id="hobby" name="hobby" placeholder="Please Fill Your Hobby">
+            </div>
+            <div class="mb-3">
+                <label for="age" class="form-label">Age</label>
+                <input type="number" class="form-control" id="age" name="age" placeholder="Please Input Your Age">
+            </div>
+            <div class="mb-3">
+                <select class="form-select" aria-label="Game Select" name="game" id="game">
+                    <option selected>Game</option>
+                    <option value="Mobile Legends">Mobile Legends</option>
+                    <option value="Mobile Legends 2">Mobile Legends 2</option>
+                    <option value="Mobile Legends 3">Mobile Legends 3</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-lg-12 text-center">
+        <h3>Biodata Table</h3>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">No.</th>
+                <th scope="col">Name</th>
+                <th scope="col">Hobby</th>
+                <th scope="col">Game</th>
+                <th scope="col">Umur</th>
+                <th scope="col" colspan="2">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each biodatas}}
+            <tr>
+
+                <td>#</td>
+                <td>{{this.name}}</td>
+                <td>{{this.hobby}}</td>
+                <td>{{this.game}}</td>
+                <td>{{this.age}} Tahun</td>
+                <td>
+                    <a href="/biodata/editData/{{this._id}}" class="btn btn-info btn-sm">Edit</a>
+                    
+                    <form action="/biodata/delete/{{this._id}}?_method=DELETE" method="POST" style="display: inline;">
+                        <button class="btn btn-warning btn-sm">Delete</button>
+                    </form>
+
+                </td>
+                {{/each}}
+            </tr>
+        </tbody>
+    </table>
+</div>
